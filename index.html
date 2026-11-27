@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim & Reham · Wedding</title>
+
+<!-- =========================================================
+     🔗 شكل اللينك لما يتبعت في واتساب / ماسنجر / تليجرام
+     ⚠️ بعد ما ترفع على GitHub غيّر الرابط في السطرين اللي فيهم
+        YOUR-USERNAME.github.io/YOUR-REPO للينك الحقيقي بتاعك
+     ========================================================= -->
+<meta name="description" content="Join us on December 3, 2026 — with love, Ibrahim & Reham.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ibrahim & Reham · Wedding">
+<meta property="og:description" content="Join us on December 3, 2026 — with love, Ibrahim & Reham.">
+<meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4683">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Italiana&family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   الألوان والخطوط
+   ========================================================= */
+:root{
+  --navy:#1f4683;
+  --navy-dark:#163566;
+  --blue-soft:#8fa9cf;
+  --gold:#c9a96a;
+  --cream:#faf7f1;
+  --paper:#fdfbf7;
+  --text:#2a3d5e;
+  --muted:#6b7a92;
+  --line:#d9dee8;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --title:'Playfair Display', Georgia, serif;
+  --names:'Italiana', 'Cormorant Garamond', serif;
+  --ls-title:3.5px;
+}
+/* الخطوط لما اللغة تبقى عربي */
+html[lang="ar"]{
+  --serif:'Amiri', serif;
+  --title:'Amiri', serif;
+  --names:'Amiri', serif;
+  --ls-title:0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif);
+  color:var(--text);
+  background:var(--cream);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden;height:100vh}
+
+/* =========================================================
+   1) شاشة الافتتاح
+   ========================================================= */
+#intro{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 30%, #2d5fa8 0%, #1d4a8f 45%, #143a75 100%);
+  transition:opacity 1.2s ease 1.1s, visibility 0s linear 2.3s;
+  overflow:hidden;
+}
+#intro.opened{opacity:0;visibility:hidden}
+
+.intro-card{
+  position:relative;
+  width:min(78vw,340px);
+  aspect-ratio:340/480;
+  background:linear-gradient(180deg,#f3f5f9 0%,#fbfcfd 70%,#ffffff 100%);
+  border-radius:6px;
+  box-shadow:0 25px 60px rgba(0,0,0,.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  animation:cardIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+  transition:transform 1.4s cubic-bezier(.6,0,.3,1), opacity 1.2s ease .3s;
+}
+#intro.opened .intro-card{transform:translateY(-120%) scale(.9);opacity:0}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+
+.intro-card .card-flowers{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.intro-card > *:not(.card-flowers){position:relative;z-index:1}
+
+.seal{
+  width:84px;height:84px;border-radius:50%;
+  border:2px solid rgba(31,70,131,.25);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:18px;
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.seal svg{width:22px;height:22px;fill:var(--blue-soft)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(143,169,207,.5)}50%{box-shadow:0 0 0 12px rgba(143,169,207,0)}}
+
+.intro-names{font-family:var(--names);font-size:clamp(28px,8vw,36px);color:var(--navy);line-height:1.1;letter-spacing:.5px}
+.intro-names .amp{display:block;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--blue-soft);margin:2px 0}
+.mini-divider{display:flex;align-items:center;gap:8px;margin:14px 0 10px;color:var(--navy)}
+.mini-divider span{width:38px;height:1px;background:var(--navy);opacity:.6}
+.intro-date{font-size:20px;color:var(--navy);margin-bottom:16px}
+.intro-sub{font-size:19px;color:var(--navy);margin-bottom:22px}
+
+.btn{
+  font-family:var(--title);
+  background:var(--navy);color:#fff;border:none;
+  border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 16px rgba(22,53,102,.35);
+  transition:transform .2s, background .2s, box-shadow .2s;
+}
+.btn:hover{background:var(--navy-dark);transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.btn-open{font-size:19px;padding:12px 38px;font-weight:600}
+
+.petal{position:absolute;pointer-events:none;z-index:5;will-change:transform,opacity}
+.petal svg{width:100%;height:100%}
+
+/* =========================================================
+   شريط التحكم أعلى الصفحة (الموسيقى + اللغة)
+   ========================================================= */
+#topBar{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:min(480px,100%);z-index:80;
+  display:none;justify-content:space-between;align-items:center;
+  padding:14px 16px;pointer-events:none;
+}
+#topBar.show{display:flex;animation:dropIn .6s ease}
+@keyframes dropIn{from{opacity:0;transform:translate(-50%,-20px)}to{opacity:1;transform:translate(-50%,0)}}
+#topBar > *{pointer-events:auto}
+
+#musicBtn{
+  position:relative;
+  width:48px;height:48px;border-radius:50%;border:2px solid #fff;cursor:pointer;
+  background:var(--navy);box-shadow:0 6px 18px rgba(22,53,102,.35);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;
+}
+#musicBtn svg.note{width:22px;height:22px;fill:#fff}
+#musicBtn.playing svg.note{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* خط مايل لما الصوت واقف */
+#musicBtn::after{
+  content:"";position:absolute;width:30px;height:2.5px;background:#fff;border-radius:2px;
+  transform:rotate(-45deg);transition:opacity .2s;
+}
+#musicBtn.playing::after{opacity:0}
+/* دايرة بتتملي أثناء الضغطة المطولة */
+#musicBtn .ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);pointer-events:none}
+#musicBtn .ring circle{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:170;stroke-dashoffset:170}
+#musicBtn.pressing .ring circle{transition:stroke-dashoffset .7s linear;stroke-dashoffset:0}
+#musicBtn.pressing{transform:scale(.93)}
+
+#langBtn{
+  height:40px;padding:0 6px;border-radius:999px;border:2px solid #fff;cursor:pointer;
+  background:rgba(253,251,247,.92);box-shadow:0 6px 18px rgba(22,53,102,.2);
+  display:flex;align-items:center;gap:2px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;
+}
+#langBtn span{padding:6px 10px;border-radius:999px;color:var(--navy);transition:all .25s}
+#langBtn span.active{background:var(--navy);color:#fff}
+
+/* =========================================================
+   2) الصفحة الرئيسية
+   ========================================================= */
+main{
+  position:relative;
+  max-width:480px;margin:0 auto;
+  background:var(--paper);
+  min-height:100vh;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.06);
+}
+.bg-flowers{position:absolute;inset:0;pointer-events:none;opacity:.10;z-index:0}
+main > section, main > footer, main > .divider{position:relative;z-index:1}
+
+section{padding:46px 24px;text-align:center}
+.section-title{
+  font-family:var(--title);font-weight:700;
+  color:var(--navy);font-size:19px;letter-spacing:var(--ls-title);
+  text-transform:uppercase;margin-bottom:14px;
+}
+html[lang="ar"] .section-title{font-size:25px}
+
+.side-flower{position:absolute;width:110px;pointer-events:none;z-index:2;opacity:.95}
+.side-flower.left{left:-38px}
+.side-flower.right{right:-38px}
+
+/* ---------- الهيرو: صورة الخلفية + البرواز + الآية ---------- */
+.hero{
+  padding-top:80px;padding-bottom:30px;
+}
+.top-garland{width:72%;margin:0 auto -6px;display:block}
+.frame-wrap{position:relative;width:min(84%,360px);margin:0 auto}
+.frame-wrap svg.frame{width:100%;display:block;filter:drop-shadow(0 6px 14px rgba(31,70,131,.25))}
+.frame-names{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--names);color:var(--navy);
+}
+.frame-names .n{font-size:clamp(28px,8.5vw,40px);letter-spacing:1px}
+html[lang="ar"] .frame-names .n{font-size:clamp(34px,10vw,46px);font-weight:700;letter-spacing:0}
+.frame-names .amp{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--blue-soft);margin:14px 0}
+/* لما الصورة تكون موجودة: الأسماء بالأبيض تحت على تدرج غامق */
+.frame-wrap .photo-shade{opacity:0;transition:opacity .6s}
+.frame-wrap:not(.has-photo) #framePhoto{display:none}
+.frame-wrap.has-photo .photo-shade{opacity:1}
+.frame-wrap.has-photo .frame-names{justify-content:flex-end;padding-bottom:17%;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4)}
+.frame-wrap.has-photo .frame-names .n{font-size:clamp(26px,7.6vw,36px);line-height:1.05}
+html[lang="ar"] .frame-wrap.has-photo .frame-names .n{font-size:clamp(30px,8.6vw,40px)}
+.frame-wrap.has-photo .frame-names .amp{color:#e7d3a1;margin:4px 0;font-size:18px}
+
+/* الآية — ثابتة بالعربي في اللغتين */
+.ayah{
+  font-family:'Amiri',serif;direction:rtl;
+  margin:30px auto 0;max-width:380px;
+  background:rgba(253,251,247,.88);
+  border:1px solid rgba(201,169,106,.6);
+  border-radius:14px;padding:22px 18px;
+  box-shadow:0 8px 24px rgba(31,70,131,.12);
+  backdrop-filter:blur(2px);
+}
+.ayah .bism{font-size:24px;color:var(--navy);font-weight:700;margin-bottom:12px}
+.ayah .verse{font-size:21px;line-height:2;color:var(--text)}
+.ayah .ref{margin-top:10px;font-size:16px;color:var(--gold);font-weight:700}
+
+/* ---------- الدعوة ---------- */
+.invite-line{font-family:var(--title);font-weight:700;color:var(--navy);font-size:21px;line-height:1.6}
+html[lang="ar"] .invite-line{font-size:27px}
+.invite-date{font-size:20px;color:var(--text);margin-top:10px}
+html[lang="ar"] .invite-date{font-size:24px}
+
+.person{font-family:var(--names);font-size:40px;color:var(--navy);margin-top:26px}
+html[lang="ar"] .person{font-size:44px;font-weight:700}
+.role{font-size:13px;letter-spacing:4px;color:var(--muted);text-transform:uppercase;margin-top:12px}
+html[lang="ar"] .role{font-size:19px;letter-spacing:0}
+.amp-big{font-size:24px;color:var(--navy);margin:20px 0 6px}
+
+.divider{display:block;width:62%;margin:4px auto}
+
+/* ---------- صورة واحدة ---------- */
+.photo-wrap{position:relative;max-width:340px;margin:22px auto 0}
+.photo-wrap .pc{position:absolute;width:84px;height:84px;pointer-events:none;z-index:2;filter:drop-shadow(0 3px 5px rgba(31,70,131,.25))}
+.photo-wrap .pc.tl{top:-22px;left:-22px}
+.photo-wrap .pc.tr{top:-22px;right:-22px;transform:scaleX(-1)}
+.photo-wrap .pc.bl{bottom:-22px;left:-22px;transform:scaleY(-1)}
+.photo-wrap .pc.br{bottom:-22px;right:-22px;transform:scale(-1,-1)}
+.photo{
+  margin:0 auto;aspect-ratio:4/5;
+  border-radius:8px;overflow:hidden;position:relative;cursor:zoom-in;
+  background:linear-gradient(135deg,#dfe6f2,#c8d4e8);
+  border:4px solid #fff;box-shadow:0 10px 26px rgba(31,70,131,.2);
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photo:hover img{transform:scale(1.05)}
+.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:16px;opacity:.6}
+
+#lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,25,50,.9);display:none;align-items:center;justify-content:center;padding:20px}
+#lightbox.show{display:flex;animation:fade .3s}
+#lightbox img{max-width:100%;max-height:85vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-back{
+  position:absolute;top:18px;inset-inline-start:18px;
+  display:flex;align-items:center;gap:6px;
+  background:rgba(253,251,247,.95);color:var(--navy);border:none;border-radius:999px;
+  padding:9px 18px 9px 14px;font-family:var(--serif);font-size:17px;font-weight:600;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s;
+}
+.lb-back:hover{transform:scale(1.05)}
+.lb-back svg{width:18px;height:18px}
+html[dir="rtl"] .lb-back svg{transform:scaleX(-1)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- الاستقبال + التاريخ ---------- */
+.big-time{font-size:22px;margin:22px 0 18px}
+.date-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.date-row .side{font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
+html[lang="ar"] .date-row .side{font-size:18px;letter-spacing:0}
+.date-row .bar{width:1.5px;height:30px;background:var(--text)}
+.date-row .day{font-size:30px;color:var(--navy)}
+.year{font-size:20px;margin-top:16px}
+.countdown-text{font-size:17px;margin-top:6px}
+
+/* ---------- التقويم ---------- */
+.calendar{
+  position:relative;margin:26px auto 0;max-width:340px;
+  padding:26px 24px 20px;
+  border:2px solid var(--gold);
+  outline:1px solid var(--navy);outline-offset:-7px;
+  background:#fff;
+}
+.calendar .corner{position:absolute;width:52px;height:52px}
+.calendar .corner.tl{top:-6px;left:-6px}
+.calendar .corner.tr{top:-6px;right:-6px;transform:scaleX(-1)}
+.calendar .corner.bl{bottom:-6px;left:-6px;transform:scaleY(-1)}
+.calendar .corner.br{bottom:-6px;right:-6px;transform:scale(-1,-1)}
+.cal-title{font-family:'Inter',sans-serif;font-weight:600;color:var(--navy);font-size:15px;margin-bottom:14px}
+html[lang="ar"] .cal-title{font-family:'Amiri',serif;font-size:20px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:12px;font-family:'Inter',sans-serif;font-size:13px}
+.cal-grid .wd{font-size:10.5px;color:var(--muted);padding-bottom:8px;border-bottom:2px solid var(--navy);margin-bottom:8px}
+html[lang="ar"] .cal-grid .wd{font-family:'Amiri',serif;font-size:12px}
+.cal-grid .d{height:26px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.cal-grid .d.wedding{position:relative;color:#fff;font-weight:600;font-size:12px}
+.cal-grid .d.wedding svg{position:absolute;width:28px;height:28px;fill:var(--navy);animation:beat 1.4s ease-in-out infinite}
+.cal-grid .d.wedding b{position:relative}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+
+.link-btn{background:none;border:none;font-family:var(--serif);font-size:16px;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:18px}
+html[lang="ar"] .link-btn{font-size:19px}
+.link-btn:hover{color:var(--navy)}
+.btn-confirm{font-size:13.5px;letter-spacing:1.5px;padding:12px 30px;margin-top:22px;text-transform:uppercase;font-weight:600}
+html[lang="ar"] .btn-confirm{font-size:18px;letter-spacing:0;padding:10px 34px}
+
+/* ---------- القاعة + الخريطة ---------- */
+.venue-line{font-size:18px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+html[lang="ar"] .venue-line{font-size:21px}
+.maps-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Inter',sans-serif;font-size:13px;color:var(--navy);
+  text-decoration:none;border:1px solid var(--line);background:#fff;
+  padding:8px 12px;border-radius:4px;float:inline-start;
+}
+html[lang="ar"] .maps-link{font-family:'Amiri',serif;font-size:16px}
+.maps-link:hover{background:#f1f4f9}
+.map{clear:both;width:100%;height:240px;border:0;margin-top:14px;border-radius:4px;filter:saturate(.8)}
+
+/* ---------- محطات القصة (Timeline) ---------- */
+.timeline{position:relative;max-width:350px;margin:26px auto 0}
+.timeline::before{content:"";position:absolute;left:42%;top:10px;bottom:10px;width:1.5px;background:var(--navy)}
+.tl-item{display:grid;grid-template-columns:42% 0 1fr;align-items:center;min-height:62px;font-size:17px}
+.tl-item .t{text-align:right;padding-right:20px;font-family:'Inter',sans-serif;font-size:14px;color:var(--navy);font-weight:500;direction:ltr}
+.tl-item .dot{width:12px;height:12px;border-radius:50%;background:var(--navy);transform:translateX(-50%);position:relative;z-index:1;box-shadow:0 0 0 4px var(--paper)}
+.tl-item:last-child .dot{background:var(--gold);width:16px;height:16px;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
+.tl-item .e{text-align:left;padding-left:20px;line-height:1.35}
+html[lang="ar"] .tl-item .e{font-size:20px}
+
+/* ---------- الدعاء بخط الرقعة ---------- */
+.barakah{
+  font-family:'Aref Ruqaa',serif;direction:rtl;
+  font-size:clamp(26px,7.5vw,34px);line-height:1.7;color:var(--navy);
+  padding:10px 10px 0;
+}
+.barakah span{display:block}
+
+/* ---------- Guestbook ---------- */
+.gb-form{
+  background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:10px;
+  padding:22px 18px;margin-top:22px;text-align:start;
+}
+.gb-form input,.gb-form textarea{
+  width:100%;font-family:var(--serif);font-size:16px;color:var(--text);
+  border:1.5px solid #9aa6b8;border-radius:5px;padding:10px 14px;background:transparent;
+  outline:none;transition:border-color .2s, box-shadow .2s;
+}
+html[lang="ar"] .gb-form input, html[lang="ar"] .gb-form textarea{font-size:18px}
+.gb-form input:focus,.gb-form textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,70,131,.12)}
+.gb-form textarea{height:110px;resize:none;margin-top:14px}
+.err{border-color:#c0392b !important;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.gb-actions{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.wand{width:38px;height:36px;border:none;border-radius:6px;background:#e9edf3;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.wand:hover{background:#dbe2ec}
+.wand svg{width:18px;height:18px}
+.btn-send{font-size:15px;padding:11px 30px;letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+html[lang="ar"] .btn-send{font-size:18px;letter-spacing:0;padding:9px 28px}
+
+.wishes{margin-top:22px;display:flex;flex-direction:column;gap:14px;text-align:start}
+.wish{background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:10px;padding:16px 18px;animation:wishIn .5s ease both}
+@keyframes wishIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wish-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wish-name{font-family:var(--title);font-weight:600;color:var(--navy);font-size:16px}
+.wish-date{font-size:12px;color:var(--muted);white-space:nowrap;font-family:'Inter',sans-serif}
+.wish-msg{margin-top:10px;font-size:17px;word-wrap:break-word;unicode-bidi:plaintext;text-align:start}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding:10px 20px 0}
+footer p{color:var(--navy);font-size:18px}
+html[lang="ar"] footer p{font-size:21px}
+footer small{display:block;margin:12px 0 10px;color:var(--muted);font-size:15px}
+footer .bottom-garland{width:100%;display:block;margin-top:6px}
+
+/* =========================================================
+   نافذة تأكيد الحضور
+   ========================================================= */
+.modal{position:fixed;inset:0;z-index:95;background:rgba(15,30,60,.55);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal.show{display:flex;animation:fade .25s}
+.modal-box{background:var(--paper);width:100%;max-width:380px;border-radius:12px;padding:28px 24px;text-align:center;position:relative;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.modal-close{position:absolute;top:10px;inset-inline-end:14px;background:none;border:none;font-size:26px;color:var(--muted);cursor:pointer}
+.modal-box input,.modal-box select{width:100%;font-family:var(--serif);font-size:17px;padding:10px 12px;border:1.5px solid #9aa6b8;border-radius:5px;margin-top:12px;background:#fff;color:var(--text)}
+.choice{display:flex;gap:10px;margin-top:12px}
+.choice label{flex:1;border:1.5px solid #9aa6b8;border-radius:5px;padding:10px;cursor:pointer;font-size:16px;transition:all .2s}
+.choice input{display:none}
+.choice label:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff}
+
+#toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;font-family:var(--serif);font-size:16px;padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .35s;z-index:99;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* =========================================================
+   أنيميشن الظهور مع السكرول
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease, transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:all 1s ease}
+.reveal-right{opacity:0;transform:translateX(40px);transition:all 1s ease}
+.reveal-left.in,.reveal-right.in{opacity:.95;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.reveal-left,.reveal-right{opacity:1;transform:none}}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- رسومات SVG بتتعاد في الصفحة -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="gBlue" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#9fb8dc"/><stop offset=".55" stop-color="#3f6bb0"/><stop offset="1" stop-color="#1c3f7a"/>
+    </radialGradient>
+    <radialGradient id="gLight" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#cfdcef"/><stop offset="1" stop-color="#8fa9cf"/>
+    </radialGradient>
+    <radialGradient id="gCream" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#f4ead2"/><stop offset="1" stop-color="#dcc79b"/>
+    </radialGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7d3a1"/><stop offset=".5" stop-color="#c9a96a"/><stop offset="1" stop-color="#a5833f"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.4 2.3 4 6.4 4c2.3 0 3.8 1.3 5.6 3.3C13.8 5.3 15.3 4 17.6 4 21.7 4 23.7 8.4 22 11.7 19.5 16.4 12 21 12 21z"/></symbol>
+
+  <symbol id="flBlue" viewBox="-50 -50 100 100">
+    <g fill="url(#gBlue)" stroke="#16335f" stroke-width=".8">
+      <ellipse rx="17" ry="30" transform="rotate(0)  translate(0,-16)"/>
+      <ellipse rx="17" ry="30" transform="rotate(60) translate(0,-16)"/>
+      <ellipse rx="17" ry="30" transform="rotate(120) translate(0,-16)"/>
+      <ellipse rx="17" ry="30" transform="rotate(180) translate(0,-16)"/>
+      <ellipse rx="17" ry="30" transform="rotate(240) translate(0,-16)"/>
+      <ellipse rx="17" ry="30" transform="rotate(300) translate(0,-16)"/>
+    </g>
+    <g fill="url(#gLight)" stroke="#2b528f" stroke-width=".6">
+      <ellipse rx="10" ry="18" transform="rotate(30) translate(0,-10)"/>
+      <ellipse rx="10" ry="18" transform="rotate(102) translate(0,-10)"/>
+      <ellipse rx="10" ry="18" transform="rotate(174) translate(0,-10)"/>
+      <ellipse rx="10" ry="18" transform="rotate(246) translate(0,-10)"/>
+      <ellipse rx="10" ry="18" transform="rotate(318) translate(0,-10)"/>
+    </g>
+    <circle r="7" fill="url(#gGold)"/>
+    <g fill="#7a5a1d"><circle cx="-3" cy="-2" r="1"/><circle cx="3" cy="-1" r="1"/><circle cx="0" cy="3" r="1"/></g>
+  </symbol>
+
+  <symbol id="flCream" viewBox="-50 -50 100 100">
+    <g fill="url(#gCream)" stroke="#b89a5c" stroke-width=".8">
+      <ellipse rx="16" ry="28" transform="rotate(20) translate(0,-17)"/>
+      <ellipse rx="16" ry="28" transform="rotate(92) translate(0,-17)"/>
+      <ellipse rx="16" ry="28" transform="rotate(164) translate(0,-17)"/>
+      <ellipse rx="16" ry="28" transform="rotate(236) translate(0,-17)"/>
+      <ellipse rx="16" ry="28" transform="rotate(308) translate(0,-17)"/>
+    </g>
+    <circle r="9" fill="url(#gGold)"/>
+    <circle r="4" fill="#8a6a2a"/>
+  </symbol>
+
+  <symbol id="flLight" viewBox="-50 -50 100 100">
+    <g fill="url(#gLight)" stroke="#6f8fbf" stroke-width=".8">
+      <ellipse rx="15" ry="27" transform="rotate(0) translate(0,-16)"/>
+      <ellipse rx="15" ry="27" transform="rotate(72) translate(0,-16)"/>
+      <ellipse rx="15" ry="27" transform="rotate(144) translate(0,-16)"/>
+      <ellipse rx="15" ry="27" transform="rotate(216) translate(0,-16)"/>
+      <ellipse rx="15" ry="27" transform="rotate(288) translate(0,-16)"/>
+    </g>
+    <circle r="8" fill="#f2e3b8" stroke="#c9a96a"/>
+  </symbol>
+
+  <symbol id="leaf" viewBox="0 0 40 80">
+    <path d="M20 0 C38 20 38 55 20 80 C2 55 2 20 20 0Z" fill="#7d8f8a" stroke="#4f6360" stroke-width="1"/>
+    <path d="M20 4 V76" stroke="#4f6360" stroke-width="1"/>
+  </symbol>
+
+  <symbol id="blossom" viewBox="-10 -10 20 20">
+    <g fill="currentColor"><ellipse rx="2.6" ry="6" transform="rotate(0) translate(0,-4)"/><ellipse rx="2.6" ry="6" transform="rotate(60) translate(0,-4)"/><ellipse rx="2.6" ry="6" transform="rotate(120) translate(0,-4)"/><ellipse rx="2.6" ry="6" transform="rotate(180) translate(0,-4)"/><ellipse rx="2.6" ry="6" transform="rotate(240) translate(0,-4)"/><ellipse rx="2.6" ry="6" transform="rotate(300) translate(0,-4)"/></g>
+    <circle r="2" fill="#fff"/>
+  </symbol>
+
+  <symbol id="bouquet" viewBox="0 0 120 240">
+    <use href="#leaf" x="40" y="10" width="22" height="44" transform="rotate(-25 50 30)"/>
+    <use href="#leaf" x="70" y="150" width="22" height="44" transform="rotate(30 80 170)"/>
+    <use href="#leaf" x="20" y="190" width="22" height="44" transform="rotate(-20 30 210)"/>
+    <use href="#flLight" x="30" y="30" width="60" height="60"/>
+    <use href="#flBlue"  x="15" y="80" width="80" height="80"/>
+    <use href="#flCream" x="45" y="140" width="55" height="55"/>
+    <use href="#flBlue"  x="10" y="175" width="50" height="50"/>
+  </symbol>
+
+  <symbol id="divider" viewBox="0 0 300 40">
+    <path d="M10 20 C60 20 80 8 120 18 M290 20 C240 20 220 8 180 18" fill="none" stroke="#1f4683" stroke-width="1.4"/>
+    <path d="M30 20 C40 12 50 12 55 20 M270 20 C260 12 250 12 245 20" fill="none" stroke="#c9a96a" stroke-width="1.2"/>
+    <use href="#leaf" x="95" y="8" width="10" height="22" transform="rotate(-70 100 19)"/>
+    <use href="#leaf" x="195" y="8" width="10" height="22" transform="rotate(70 200 19)"/>
+    <use href="#flBlue"  x="104" y="6" width="28" height="28"/>
+    <use href="#flBlue"  x="168" y="6" width="28" height="28"/>
+    <use href="#flCream" x="130" y="0" width="40" height="40"/>
+    <use href="#flLight" x="60" y="11" width="18" height="18"/>
+    <use href="#flLight" x="222" y="11" width="18" height="18"/>
+  </symbol>
+
+  <symbol id="cornerFlowers" viewBox="0 0 90 90">
+    <use href="#leaf" x="46" y="2"  width="14" height="30" transform="rotate(60 53 17)"/>
+    <use href="#leaf" x="4"  y="44" width="14" height="30" transform="rotate(-30 11 59)"/>
+    <use href="#flLight" x="44" y="14" width="26" height="26"/>
+    <use href="#flLight" x="12" y="44" width="24" height="24"/>
+    <use href="#flBlue"  x="2"  y="2"  width="46" height="46"/>
+    <use href="#flCream" x="30" y="30" width="28" height="28"/>
+  </symbol>
+
+  <symbol id="corner" viewBox="0 0 60 60">
+    <path d="M4 56 V14 Q4 4 14 4 H56" fill="none" stroke="url(#gGold)" stroke-width="3"/>
+    <path d="M10 56 V18 Q10 10 18 10 H56" fill="none" stroke="#1f4683" stroke-width="1.5"/>
+    <circle cx="18" cy="18" r="12" fill="#1f4683"/>
+    <circle cx="22" cy="15" r="10" fill="#fff"/>
+    <path d="M36 8 q6 6 0 12 M8 36 q6 6 12 0" fill="none" stroke="url(#gGold)" stroke-width="2"/>
+    <use href="#flLight" x="30" y="22" width="14" height="14"/>
+  </symbol>
+</svg>
+
+<!-- =====================================================
+     شاشة الافتتاح
+     ===================================================== -->
+<div id="intro">
+  <div class="intro-card">
+    <svg class="card-flowers" viewBox="0 0 340 480" preserveAspectRatio="none">
+      <use href="#flLight" x="-30" y="90"  width="140" height="140" opacity=".8"/>
+      <use href="#flLight" x="250" y="150" width="120" height="120" opacity=".7"/>
+      <use href="#flLight" x="230" y="260" width="140" height="140" opacity=".6"/>
+      <use href="#flLight" x="-20" y="250" width="90"  height="90"  opacity=".5"/>
+      <use href="#leaf"    x="270" y="80"  width="30"  height="60"  opacity=".4"/>
+    </svg>
+    <div class="seal"><svg><use href="#heart"/></svg></div>
+    <div class="intro-names" id="introNames"></div>
+    <div class="mini-divider"><span></span>❦<span></span></div>
+    <div class="intro-date" id="introDate"></div>
+    <div class="intro-sub" data-i18n="cordially"></div>
+    <button class="btn btn-open" id="openBtn" data-i18n="open"></button>
+  </div>
+</div>
+
+<!-- شريط التحكم: الموسيقى + اللغة -->
+<div id="topBar">
+  <button id="musicBtn" aria-label="Music" title="Tap: play / pause — Long press: stop">
+    <svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/></svg>
+    <svg class="note" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+  </button>
+  <button id="langBtn" aria-label="Language"><span data-l="ar">AR</span><span data-l="en">EN</span></button>
+</div>
+<!-- 🎵 ملف الأغنية: music.mp3 -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<!-- =====================================================
+     الصفحة الرئيسية
+     ===================================================== -->
+<main id="site">
+  <svg class="bg-flowers" viewBox="0 0 480 3600" preserveAspectRatio="xMidYMin slice">
+    <use href="#flLight" x="-80" y="900"  width="300" height="300"/>
+    <use href="#flLight" x="300" y="1300" width="280" height="280"/>
+    <use href="#flLight" x="-60" y="1900" width="260" height="260"/>
+    <use href="#flLight" x="280" y="2400" width="300" height="300"/>
+    <use href="#flLight" x="-90" y="2900" width="300" height="300"/>
+    <use href="#flLight" x="290" y="3300" width="260" height="260"/>
+  </svg>
+
+  <!-- الهيرو: صورة الخلفية + البرواز + الآية -->
+  <section class="hero">
+    <svg class="top-garland" viewBox="0 0 300 50">
+      <use href="#leaf" x="60" y="10" width="14" height="30" transform="rotate(-60 67 25)"/>
+      <use href="#leaf" x="225" y="10" width="14" height="30" transform="rotate(60 232 25)"/>
+      <use href="#flLight" x="80" y="8" width="34" height="34"/>
+      <use href="#flBlue"  x="110" y="2" width="40" height="40"/>
+      <use href="#flCream" x="140" y="0" width="44" height="44"/>
+      <use href="#flBlue"  x="178" y="4" width="36" height="36"/>
+      <use href="#flLight" x="208" y="10" width="28" height="28"/>
+    </svg>
+
+    <div class="frame-wrap reveal">
+      <svg class="frame" viewBox="0 0 300 420">
+        <defs><path id="framePath" d="M150 14 C172 14 180 34 202 36 C236 39 252 24 270 48 C284 68 274 92 284 112 L284 308 C274 328 284 352 270 372 C252 396 236 381 202 384 C180 386 172 406 150 406 C128 406 120 386 98 384 C64 381 48 396 30 372 C16 352 26 328 16 308 L16 112 C26 92 16 68 30 48 C48 24 64 39 98 36 C120 34 128 14 150 14 Z"/></defs>
+        <defs>
+          <clipPath id="frameClip"><use href="#framePath"/></clipPath>
+          <linearGradient id="photoShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0"   stop-color="#0f2142" stop-opacity=".15"/>
+            <stop offset=".45" stop-color="#0f2142" stop-opacity="0"/>
+            <stop offset=".62" stop-color="#0f2142" stop-opacity=".25"/>
+            <stop offset="1"   stop-color="#0f2142" stop-opacity=".85"/>
+          </linearGradient>
+        </defs>
+        <use href="#framePath" fill="#fdfbf7"/>
+        <!-- 🖼️ صورة العروسين جوه البرواز: hero-bg.jpg -->
+        <image id="framePhoto" href="hero-bg.jpg" x="10" y="10" width="280" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#frameClip)"/>
+        <rect class="photo-shade" x="0" y="0" width="300" height="420" fill="url(#photoShade)" clip-path="url(#frameClip)"/>
+        <use href="#framePath" fill="none" stroke="#1f4683" stroke-width="9"/>
+        <use href="#framePath" fill="none" stroke="url(#gGold)" stroke-width="3"/>
+        <path d="M150 30 C168 30 176 48 198 50 C228 53 242 40 258 60 C268 76 260 96 268 114 L268 306 C260 324 268 344 258 360 C242 380 228 367 198 370 C176 372 168 390 150 390 C132 390 124 372 102 370 C72 367 58 380 42 360 C32 344 40 324 32 306 L32 114 C40 96 32 76 42 60 C58 40 72 53 102 50 C124 48 132 30 150 30 Z"
+              fill="none" stroke="#1f4683" stroke-width="1.2"/>
+        <use href="#flLight" x="134" y="0"   width="32" height="32"/>
+        <use href="#flLight" x="134" y="390" width="32" height="32"/>
+        <use href="#flCream" x="20"  y="22"  width="30" height="30"/>
+        <use href="#flCream" x="250" y="22"  width="30" height="30"/>
+        <use href="#flCream" x="20"  y="368" width="30" height="30"/>
+        <use href="#flCream" x="250" y="368" width="30" height="30"/>
+        <use href="#leaf" x="-4" y="140" width="18" height="40" transform="rotate(-20 5 160)"/>
+        <use href="#leaf" x="286" y="240" width="18" height="40" transform="rotate(20 295 260)"/>
+        <use href="#flCream" x="-6"  y="150" width="48" height="48"/>
+        <use href="#flBlue"  x="-14" y="190" width="62" height="62"/>
+        <use href="#flLight" x="2"   y="245" width="40" height="40"/>
+        <use href="#flCream" x="258" y="150" width="48" height="48"/>
+        <use href="#flLight" x="256" y="195" width="52" height="52"/>
+        <use href="#flBlue"  x="262" y="240" width="44" height="44"/>
+      </svg>
+      <div class="frame-names">
+        <div class="n" id="frameGroom"></div>
+        <div class="amp">&amp;</div>
+        <div class="n" id="frameBride"></div>
+      </div>
+    </div>
+
+    <!-- الآية: ثابتة ومش بتتترجم -->
+    <div class="ayah reveal" lang="ar">
+      <p class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="verse">(وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً)</p>
+      <p class="ref">سورة الروم • ٢١</p>
+    </div>
+  </section>
+
+  <!-- الدعوة -->
+  <section>
+    <svg class="side-flower right reveal-right" style="top:150px" viewBox="0 0 120 240"><use href="#bouquet"/></svg>
+    <p class="invite-line reveal" data-i18n="invite"></p>
+    <p class="invite-date reveal" id="inviteDate"></p>
+
+    <div class="person reveal" id="groomName"></div>
+    <div class="amp-big reveal">&amp;</div>
+    <div class="person reveal" id="brideName" style="margin-top:4px"></div>
+    <svg class="side-flower left reveal-left" style="bottom:20px" viewBox="0 0 120 240"><use href="#bouquet"/></svg>
+  </section>
+
+  <svg class="divider reveal" viewBox="0 0 300 40"><use href="#divider"/></svg>
+
+  <!-- صورة واحدة -->
+  <section>
+    <h2 class="section-title reveal" data-i18n="gallery"></h2>
+    <!-- 🖼️ الصورة: photo.jpg -->
+    <div class="photo-wrap reveal">
+      <div class="photo" id="photo"><span class="ph" data-i18n="photoPh"></span></div>
+      <svg class="pc tl" viewBox="0 0 90 90"><use href="#cornerFlowers"/></svg>
+      <svg class="pc tr" viewBox="0 0 90 90"><use href="#cornerFlowers"/></svg>
+      <svg class="pc bl" viewBox="0 0 90 90"><use href="#cornerFlowers"/></svg>
+      <svg class="pc br" viewBox="0 0 90 90"><use href="#cornerFlowers"/></svg>
+    </div>
+  </section>
+
+  <svg class="divider reveal" viewBox="0 0 300 40"><use href="#divider"/></svg>
+
+  <!-- الاستقبال + العد التنازلي + التقويم -->
+  <section>
+    <svg class="side-flower right reveal-right" style="top:180px" viewBox="0 0 120 240"><use href="#bouquet"/></svg>
+    <h2 class="section-title reveal" style="margin-bottom:4px" data-i18n="reception"></h2>
+    <p class="section-title reveal" style="font-size:14px;letter-spacing:1.5px" data-i18n="receptionAt"></p>
+    <div class="big-time reveal" id="recTime"></div>
+    <div class="date-row reveal">
+      <span class="side" id="recWeekday"></span><span class="bar"></span>
+      <span class="day" id="recDay"></span><span class="bar"></span>
+      <span class="side" id="recMonth"></span>
+    </div>
+    <div class="year reveal" id="recYear"></div>
+
+    <h2 class="section-title reveal" style="margin-top:38px;font-size:16px" data-i18n="countdown"></h2>
+    <p class="countdown-text reveal" id="countdown">—</p>
+
+    <div class="calendar reveal" dir="ltr">
+      <svg class="corner tl"><use href="#corner"/></svg>
+      <svg class="corner tr"><use href="#corner"/></svg>
+      <svg class="corner bl"><use href="#corner"/></svg>
+      <svg class="corner br"><use href="#corner"/></svg>
+      <div class="cal-title" id="calTitle"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <button class="link-btn reveal" id="addCalBtn" data-i18n="addCal"></button><br>
+    <button class="btn btn-confirm reveal" id="confirmBtn" data-i18n="confirm"></button>
+  </section>
+
+  <!-- القاعة -->
+  <section>
+    <h2 class="section-title reveal" data-i18n="venueTitle"></h2>
+    <p class="venue-line reveal" data-i18n="venue"></p>
+    <a class="maps-link reveal" id="mapsLink" target="_blank" rel="noopener"><span data-i18n="openMaps"></span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+    </a>
+    <iframe class="map reveal" id="mapFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <!-- محطات قصتنا -->
+  <section>
+    <svg class="side-flower left reveal-left" style="top:40px" viewBox="0 0 120 240"><use href="#bouquet"/></svg>
+    <svg class="side-flower right reveal-right" style="top:220px" viewBox="0 0 120 240"><use href="#bouquet"/></svg>
+    <h2 class="section-title reveal" data-i18n="story"></h2>
+    <div class="timeline" id="timeline" dir="ltr"></div>
+  </section>
+
+  <svg class="divider reveal" viewBox="0 0 300 40"><use href="#divider"/></svg>
+
+  <!-- الدعاء بخط الرقعة: ثابت ومش بيتترجم -->
+  <section style="padding-bottom:10px">
+    <p class="barakah reveal" lang="ar">
+      <span>بارك الله لهما وبارك عليهما</span>
+      <span>وجمع بينهما في خير</span>
+    </p>
+  </section>
+
+  <!-- Guestbook -->
+  <section>
+    <h2 class="section-title reveal" data-i18n="guestbook"></h2>
+    <form class="gb-form reveal" id="gbForm" novalidate>
+      <input id="gbName" type="text" data-i18n-ph="namePh" maxlength="40" dir="auto">
+      <textarea id="gbMsg" data-i18n-ph="wishPh" maxlength="400" dir="auto"></textarea>
+      <div class="gb-actions">
+        <button type="button" class="wand" id="wandBtn" title="✨">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1f4683" stroke-width="2" stroke-linecap="round"><path d="M4 20 L15 9"/><path d="M17 3v3M15.5 4.5h3M20 8v2M19 9h2M13 4v1.5M12.25 4.75h1.5" stroke="#c9a96a"/></svg>
+        </button>
+        <button type="submit" class="btn btn-send" data-i18n="send"></button>
+      </div>
+    </form>
+    <div class="wishes" id="wishes"></div>
+  </section>
+
+  <footer>
+    <p class="reveal" data-i18n="footer"></p>
+    <small id="footerNames"></small>
+    <svg class="bottom-garland" viewBox="0 0 300 70" preserveAspectRatio="xMidYMax meet">
+      <path d="M150 10 C140 30 120 30 110 45 M150 10 C160 30 180 30 190 45" fill="none" stroke="url(#gGold)" stroke-width="2"/>
+      <path d="M150 4 L156 22 L150 30 L144 22Z" fill="#1f4683"/>
+      <use href="#leaf" x="40" y="30" width="14" height="30" transform="rotate(-60 47 45)"/>
+      <use href="#leaf" x="245" y="30" width="14" height="30" transform="rotate(60 252 45)"/>
+      <use href="#flBlue"  x="-10" y="30" width="50" height="50"/>
+      <use href="#flCream" x="30"  y="36" width="40" height="40"/>
+      <use href="#flLight" x="66"  y="40" width="34" height="34"/>
+      <use href="#flBlue"  x="96"  y="36" width="44" height="44"/>
+      <use href="#flCream" x="130" y="30" width="40" height="40"/>
+      <use href="#flBlue"  x="160" y="36" width="44" height="44"/>
+      <use href="#flLight" x="200" y="40" width="34" height="34"/>
+      <use href="#flCream" x="230" y="36" width="40" height="40"/>
+      <use href="#flBlue"  x="260" y="30" width="50" height="50"/>
+    </svg>
+  </footer>
+</main>
+
+<div id="lightbox">
+  <button class="lb-back" id="lbBack" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    <span data-i18n="back"></span>
+  </button>
+  <img alt="">
+</div>
+
+<!-- نافذة تأكيد الحضور -->
+<div class="modal" id="rsvpModal">
+  <div class="modal-box">
+    <button class="modal-close" data-close>&times;</button>
+    <h3 class="section-title" style="font-size:18px" data-i18n="confirm"></h3>
+    <form id="rsvpForm" novalidate>
+      <input id="rsvpName" data-i18n-ph="rsvpNamePh" dir="auto">
+      <div class="choice">
+        <label><input type="radio" name="att" value="yes" checked><span data-i18n="accept"></span></label>
+        <label><input type="radio" name="att" value="no"><span data-i18n="decline"></span></label>
+      </div>
+      <select id="rsvpCount"></select>
+      <button class="btn btn-confirm" type="submit" data-i18n="rsvpSend"></button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   ⚙️ الإعدادات — غيّر البيانات من هنا
+   ========================================================= */
+const CONFIG = {
+  names: {
+    en: { groom:"Ibrahim", bride:"Reham" },
+    ar: { groom:"إبراهيم", bride:"ريهام" }
+  },
+  weddingDate: "2026-12-03T20:00:00",   // ٣ ديسمبر ٢٠٢٦ الساعة ٨ مساءً
+  mapsLink: "https://maps.app.goo.gl/tVhQUSrFvfHZYcnF7",
+  mapEmbedQuery: "فانتازيا fantazya ميت غمر ميت بره",  // للخريطة اللي جوه الصفحة
+  photo: "photo.jpg",
+  story: [
+    { date:"4/2/2020",  en:"First words 😍",           ar:"أول كلام 😍" },
+    { date:"14/1/2023", en:"Reciting Al-Fatiha 🤲",     ar:"قراءة الفاتحة 🤲" },
+    { date:"28/6/2023", en:"Engagement 💍❣️",          ar:"الخطوبة 💍❣️" },
+    { date:"3/11/2026", en:"The book was written",      ar:"كتب الكتاب" },
+    { date:"3/12/2026", en:"The night of a lifetime",   ar:"ليلة العمر" }
+  ],
+  suggestedWishes: [
+    "ألف مبروك يا حبايبي، ربنا يتمملكم على خير ويسعدكم دايماً ❤️",
+    "بارك الله لكما وبارك عليكما وجمع بينكما في خير 🤍",
+    "Congratulations! Wishing you a lifetime of love and happiness.",
+    "May your love grow stronger with every passing year 💙",
+    "مبروك يا عرسان، عقبال الفرحة الكبيرة دايماً 🎉"
+  ]
+};
+
+/* =========================================================
+   🌐 الترجمة (عربي / إنجليزي)
+   الآية ودعاء "بارك الله لهما" مش موجودين هنا عشان مايتغيروش
+   ========================================================= */
+const T = {
+  en: {
+    cordially:"Cordially Invites", open:"Open",
+    invite:"We are honored to invite you to attend our wedding",
+    gallery:"Our Moment", photoPh:"Photo", back:"Back",
+    reception:"Reception Info", receptionAt:"The reception will take place at:",
+    countdown:"Countdown", addCal:"Add to Calendar", confirm:"Confirm Attendance",
+    venueTitle:"Wedding Reception Venue", venue:"Fantazya Hall – Zifta, Gharbia",
+    openMaps:"Open in Maps",
+    story:"Dates of Our Story",
+    guestbook:"Guestbook", namePh:"Enter your name*", wishPh:"Enter your wishes*", send:"Send Wishes",
+    footer:"Your presence would be the greatest gift we could receive!",
+    rsvpNamePh:"Your name*", accept:"Joyfully accept", decline:"Regretfully decline", rsvpSend:"Send",
+    guest:n => n===1 ? "1 guest" : `${n} guests`,
+    cd:(d,h,m,s) => `${d} days ${h} hours ${m} min ${s} sec`,
+    cdDone:"The big day is here! 💍",
+    weekdays:["Mo","Tu","We","Th","Fr","Sa","Su"],
+    tFill:"Please fill in your name and wishes", tThanks:"Thank you for your wishes 💙",
+    tYes:"Can't wait to see you! 🤍", tNo:"We'll miss you 💙",
+    tCal:"Event added 📅", tStop:"Music stopped", tNoMusic:"Add music.mp3 next to index.html",
+    locale:"en-US"
+  },
+  ar: {
+    cordially:"يتشرفان بدعوتكم", open:"افتح",
+    invite:"نتشرف بدعوتكم لحضور حفل زفافنا",
+    gallery:"لحظتنا", photoPh:"الصورة", back:"رجوع",
+    reception:"موعد الحفل", receptionAt:"يقام الحفل في تمام الساعة:",
+    countdown:"العد التنازلي", addCal:"أضف إلى التقويم", confirm:"تأكيد الحضور",
+    venueTitle:"مكان الحفل", venue:"قاعة فانتازيا – زفتى، محافظة الغربية",
+    openMaps:"افتح في الخرائط",
+    story:"محطات قصتنا",
+    guestbook:"دفتر التهاني", namePh:"اكتب اسمك*", wishPh:"اكتب تهنئتك*", send:"إرسال التهنئة",
+    footer:"حضوركم هو أجمل هدية لنا!",
+    rsvpNamePh:"اسمك*", accept:"سأحضر بكل سرور", decline:"أعتذر عن الحضور", rsvpSend:"إرسال",
+    guest:n => n===1 ? "فرد واحد" : n===2 ? "فردين" : `${n} أفراد`,
+    cd:(d,h,m,s) => `${d} يوم ${h} ساعة ${m} دقيقة ${s} ثانية`,
+    cdDone:"جه اليوم المنتظر! 💍",
+    weekdays:["إثن","ثلا","أرب","خمي","جمع","سبت","أحد"],
+    tFill:"من فضلك اكتب اسمك وتهنئتك", tThanks:"شكراً على تهنئتك 💙",
+    tYes:"مستنيينك! 🤍", tNo:"هنفتقدك 💙",
+    tCal:"تمت إضافة الموعد 📅", tStop:"تم إيقاف الموسيقى", tNoMusic:"حط ملف music.mp3 جنب index.html",
+    locale:"ar-EG"
+  }
+};
+
+/* أدوات صغيرة */
+const $ = s => document.querySelector(s);
+const wedding = new Date(CONFIG.weddingDate);
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch{ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
+};
+let lang = store.get("lang","en");
+const t = k => T[lang][k];
+const toast = msg => { const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(el._h); el._h=setTimeout(()=>el.classList.remove("show"),2600); };
+
+/* =========================================================
+   تطبيق اللغة على الصفحة كلها
+   ========================================================= */
+function applyLang(){
+  const html = document.documentElement;
+  html.lang = lang; html.dir = lang==="ar" ? "rtl" : "ltr";
+  const N = CONFIG.names[lang];
+  const up = s => lang==="en" ? s.toUpperCase() : s;
+  document.title = `${CONFIG.names.en.groom} & ${CONFIG.names.en.bride} · Wedding`;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+
+  if($("#introNames")) $("#introNames").innerHTML = `${up(N.groom)}<span class="amp">&amp;</span>${up(N.bride)}`;
+  $("#frameGroom").textContent = up(N.groom);
+  $("#frameBride").textContent = up(N.bride);
+  $("#groomName").textContent = N.groom;
+  $("#brideName").textContent = N.bride;
+  $("#footerNames").textContent = `♡ ${N.groom} & ${N.bride}`;
+
+  const L = t("locale");
+  const longDate = wedding.toLocaleDateString(L,{day:"numeric",month:"long",year:"numeric"});
+  if($("#introDate")) $("#introDate").textContent = longDate;
+  $("#inviteDate").textContent = lang==="ar" ? `الموافق ${longDate}` : `On ${wedding.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}`;
+  $("#recTime").textContent = wedding.toLocaleTimeString(L,{hour:"2-digit",minute:"2-digit",hour12:lang==="ar"});
+  $("#recWeekday").textContent = wedding.toLocaleDateString(L,{weekday:"long"});
+  $("#recDay").textContent = String(wedding.getDate()).padStart(2,"0");
+  $("#recMonth").textContent = wedding.toLocaleDateString(L,{month:"long"});
+  $("#recYear").textContent = wedding.getFullYear();
+
+  // عدد الأفراد في نافذة الحضور
+  const sel = $("#rsvpCount"), v = sel.value || "1";
+  sel.innerHTML = [1,2,3,4,5].map(n=>`<option value="${n}">${t("guest")(n)}</option>`).join("");
+  sel.value = v;
+
+  // زرار اللغة
+  document.querySelectorAll("#langBtn span").forEach(s => s.classList.toggle("active", s.dataset.l===lang));
+
+  buildCalendar(); buildTimeline(); tick();
+}
+$("#langBtn").addEventListener("click", () => {
+  lang = lang==="en" ? "ar" : "en";
+  store.set("lang", lang);
+  applyLang();
+});
+
+/* =========================================================
+   الخريطة + الصورة
+   ========================================================= */
+function initStatic(){
+  // لو hero-bg.jpg موجودة تظهر جوه البرواز
+  const hp = new Image();
+  hp.onload = () => document.querySelector(".frame-wrap").classList.add("has-photo");
+  hp.src = "hero-bg.jpg";
+
+  $("#mapsLink").href = CONFIG.mapsLink;
+  $("#mapFrame").src = `https://maps.google.com/maps?q=${encodeURIComponent(CONFIG.mapEmbedQuery)}&z=15&output=embed`;
+
+  const box = $("#photo"), img = new Image();
+  img.alt = "Ibrahim & Reham";
+  img.onload = () => { box.innerHTML=""; box.appendChild(img); };
+  img.src = CONFIG.photo;
+  const lb = $("#lightbox");
+  box.addEventListener("click", () => {
+    if(!img.naturalWidth) return;
+    lb.querySelector("img").src = CONFIG.photo; lb.classList.add("show");
+    history.pushState({lb:true}, "");          // عشان زرار الرجوع في الموبايل يقفلها
+  });
+  const closeLB = () => { if(lb.classList.contains("show")) history.back(); };
+  $("#lbBack").addEventListener("click", e => { e.stopPropagation(); closeLB(); });
+  lb.addEventListener("click", e => { if(e.target===lb) closeLB(); });
+  addEventListener("popstate", () => lb.classList.remove("show"));
+}
+
+/* العد التنازلي */
+function tick(){
+  let diff = Math.floor((wedding - new Date())/1000);
+  const el = $("#countdown");
+  if(diff <= 0){ el.textContent = t("cdDone"); return; }
+  const d = Math.floor(diff/86400); diff%=86400;
+  const h = Math.floor(diff/3600);  diff%=3600;
+  const m = Math.floor(diff/60);    const s = diff%60;
+  el.textContent = t("cd")(d,h,m,s);
+}
+
+/* التقويم */
+function buildCalendar(){
+  const y = wedding.getFullYear(), mo = wedding.getMonth();
+  $("#calTitle").textContent = wedding.toLocaleDateString(t("locale"),{month:"long",year:"numeric"});
+  const grid = $("#calGrid"); grid.innerHTML = "";
+  t("weekdays").forEach(w => grid.insertAdjacentHTML("beforeend",`<div class="wd">${w}</div>`));
+  const first = (new Date(y,mo,1).getDay()+6)%7;
+  const days = new Date(y,mo+1,0).getDate();
+  for(let i=0;i<first;i++) grid.insertAdjacentHTML("beforeend",`<div></div>`);
+  for(let d=1; d<=days; d++){
+    grid.insertAdjacentHTML("beforeend", d===wedding.getDate()
+      ? `<div class="d wedding"><svg viewBox="0 0 24 24"><use href="#heart"/></svg><b>${d}</b></div>`
+      : `<div class="d">${d}</div>`);
+  }
+}
+
+/* إضافة للتقويم */
+function addToCalendar(){
+  const fmt = d => d.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const end = new Date(wedding.getTime()+5*3600e3);
+  const ics = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding//EN","BEGIN:VEVENT",
+    `UID:${Date.now()}@wedding`, `DTSTAMP:${fmt(new Date())}`,
+    `DTSTART:${fmt(wedding)}`, `DTEND:${fmt(end)}`,
+    `SUMMARY:${CONFIG.names.en.groom} & ${CONFIG.names.en.bride} Wedding`,
+    `LOCATION:${T.en.venue}`, `URL:${CONFIG.mapsLink}`,
+    "END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = "wedding.ics"; a.click();
+  toast(t("tCal"));
+}
+
+/* محطات القصة */
+function buildTimeline(){
+  const tl = $("#timeline"); tl.innerHTML = "";
+  CONFIG.story.forEach((it,i) => {
+    tl.insertAdjacentHTML("beforeend",
+      `<div class="tl-item reveal in" style="transition-delay:${i*90}ms"><span class="t">${it.date}</span><span class="dot"></span><span class="e" dir="auto" style="text-align:left">${it[lang]}</span></div>`);
+  });
+  if(window._io) tl.querySelectorAll(".tl-item").forEach(el => { el.classList.remove("in"); window._io.observe(el); });
+}
+
+/* =========================================================
+   Guestbook
+   ========================================================= */
+function renderWish(w, prepend){
+  const div = document.createElement("div"); div.className = "wish";
+  const name = document.createElement("span"); name.className="wish-name"; name.textContent=w.name; name.dir="auto";
+  const date = document.createElement("span"); date.className="wish-date"; date.textContent=w.date;
+  const head = document.createElement("div"); head.className="wish-head"; head.append(name,date);
+  const msg  = document.createElement("div"); msg.className="wish-msg"; msg.textContent=w.msg; msg.dir="auto";
+  div.append(head,msg);
+  prepend ? $("#wishes").prepend(div) : $("#wishes").appendChild(div);
+}
+function initGuestbook(){
+  [...store.get("wishes", [])].reverse().forEach(w => renderWish(w,false));
+
+  $("#wandBtn").addEventListener("click", () => {
+    const list = CONFIG.suggestedWishes, ta = $("#gbMsg");
+    let next; do{ next = list[Math.floor(Math.random()*list.length)]; }while(list.length>1 && next===ta.value);
+    typeText(ta, next);
+  });
+
+  $("#gbForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = $("#gbName"), m = $("#gbMsg");
+    let ok = true;
+    [n,m].forEach(el => { el.classList.remove("err"); void el.offsetWidth; if(!el.value.trim()){ el.classList.add("err"); ok=false; } });
+    if(!ok){ toast(t("tFill")); return; }
+    const w = { name:n.value.trim(), msg:m.value.trim(), date:new Date().toLocaleString("en-US") };
+    const all = store.get("wishes", []); all.push(w); store.set("wishes", all);
+    renderWish(w, true); m.value = "";
+    toast(t("tThanks")); burst($(".btn-send"), 14);
+  });
+}
+function typeText(el, text){
+  clearInterval(el._t); el.value=""; let i=0; el.focus();
+  const chars = [...text];
+  el._t = setInterval(() => { el.value = chars.slice(0, ++i).join(""); if(i>=chars.length) clearInterval(el._t); }, 25);
+}
+
+/* تأكيد الحضور */
+function initRSVP(){
+  const modal = $("#rsvpModal");
+  $("#confirmBtn").addEventListener("click", () => { modal.classList.add("show"); setTimeout(()=>$("#rsvpName").focus(),200); });
+  modal.addEventListener("click", e => { if(e.target===modal || e.target.hasAttribute("data-close")) modal.classList.remove("show"); });
+  $("#rsvpForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#rsvpName");
+    if(!name.value.trim()){ name.classList.remove("err"); void name.offsetWidth; name.classList.add("err"); return; }
+    const att = document.querySelector('input[name="att"]:checked').value;
+    const list = store.get("rsvps", []);
+    list.push({ name:name.value.trim(), attending:att, guests:$("#rsvpCount").value, at:new Date().toISOString() });
+    store.set("rsvps", list);
+    modal.classList.remove("show"); name.value="";
+    toast(att==="yes" ? t("tYes") : t("tNo"));
+    if(att==="yes") burst($("#confirmBtn"), 20);
+  });
+}
+
+/* =========================================================
+   🎵 زرار الموسيقى
+   ضغطة عادية = تشغيل / إيقاف مؤقت
+   ضغطة مطوّلة = إيقاف ورجوع لأول الأغنية
+   ========================================================= */
+const music = $("#bgMusic"), musicBtn = $("#musicBtn");
+const setPlaying = p => musicBtn.classList.toggle("playing", p);
+music.addEventListener("play",  () => setPlaying(true));
+music.addEventListener("pause", () => setPlaying(false));
+let pressTimer, longPressed = false;
+function startPress(e){
+  if(e.button && e.button!==0) return;
+  longPressed = false;
+  musicBtn.classList.add("pressing");
+  pressTimer = setTimeout(() => {
+    longPressed = true;
+    music.pause(); music.currentTime = 0; setPlaying(false);
+    musicBtn.classList.remove("pressing");
+    if(navigator.vibrate) navigator.vibrate(40);
+    toast(t("tStop"));
+  }, 700);
+}
+function endPress(){
+  clearTimeout(pressTimer); musicBtn.classList.remove("pressing");
+}
+musicBtn.addEventListener("pointerdown", startPress);
+["pointerup","pointerleave","pointercancel"].forEach(ev => musicBtn.addEventListener(ev, endPress));
+musicBtn.addEventListener("contextmenu", e => e.preventDefault());
+musicBtn.addEventListener("click", () => {
+  if(longPressed){ longPressed=false; return; }
+  if(music.paused) music.play().catch(() => toast(t("tNoMusic")));
+  else music.pause();
+});
+
+/* =========================================================
+   بتلات الورد
+   ========================================================= */
+const COLORS = ["#ffffff","#cfdcef","#8fa9cf","#3f6bb0","#1f4683"];
+function makePetal(parent, x, y, size, color){
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;color:${color}`;
+  p.innerHTML = `<svg viewBox="-10 -10 20 20"><use href="#blossom"/></svg>`;
+  parent.appendChild(p);
+  return p;
+}
+function burst(fromEl, count=28, parent=document.body){
+  const r = fromEl.getBoundingClientRect();
+  const pr = parent===document.body ? {left:0,top:0} : parent.getBoundingClientRect();
+  for(let i=0;i<count;i++){
+    const size = 10 + Math.random()*16;
+    const p = makePetal(parent, r.left+r.width/2-pr.left-size/2, r.top+r.height/2-pr.top-size/2, size, COLORS[Math.floor(Math.random()*COLORS.length)]);
+    if(parent===document.body) p.style.position = "fixed";
+    const ang = Math.random()*Math.PI*2, dist = 60 + Math.random()*140;
+    p.animate([
+      { transform:"translate(0,0) rotate(0) scale(.3)", opacity:1 },
+      { transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px) rotate(${Math.random()*360}deg) scale(1)`, opacity:1, offset:.5 },
+      { transform:`translate(${Math.cos(ang)*dist*1.2}px,${Math.sin(ang)*dist+180}px) rotate(${Math.random()*720}deg) scale(.8)`, opacity:0 }
+    ], { duration:1600+Math.random()*900, easing:"cubic-bezier(.2,.7,.3,1)" }).onfinish = () => p.remove();
+  }
+}
+let snowTimer;
+function snow(container){
+  snowTimer = setInterval(() => {
+    const size = 8 + Math.random()*10;
+    const p = makePetal(container, Math.random()*container.clientWidth, -20, size, Math.random()<.5 ? "#8fa9cf" : "#cfdcef");
+    p.style.opacity = .7;
+    p.animate([
+      { transform:"translate(0,0) rotate(0)" },
+      { transform:`translate(${(Math.random()-.5)*120}px, ${container.clientHeight+40}px) rotate(${Math.random()*540}deg)` }
+    ], { duration:6000+Math.random()*5000, easing:"linear" }).onfinish = () => p.remove();
+  }, 260);
+}
+
+/* =========================================================
+   زرار Open
+   ========================================================= */
+$("#openBtn").addEventListener("click", () => {
+  const intro = $("#intro");
+  burst($("#openBtn"), 34, intro);
+  music.play().catch(()=>{});   // الموسيقى بتشتغل مع أول ضغطة
+  intro.classList.add("opened");
+  setTimeout(() => {
+    document.body.classList.remove("locked");
+    window.scrollTo(0,0);
+    $("#topBar").classList.add("show");
+    observeReveals();
+  }, 1600);
+  setTimeout(() => { clearInterval(snowTimer); intro.remove(); }, 2600);
+});
+
+/* أنيميشن الظهور مع السكرول */
+function observeReveals(){
+  window._io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); window._io.unobserve(e.target); } });
+  }, { threshold:.15, rootMargin:"0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el => { el.classList.remove("in"); window._io.observe(el); });
+}
+
+/* تشغيل */
+initStatic(); initGuestbook(); initRSVP(); applyLang();
+setInterval(tick, 1000);
+$("#addCalBtn").addEventListener("click", addToCalendar);
+addEventListener("keydown", e => { if(e.key==="Escape"){ $("#rsvpModal").classList.remove("show"); if($("#lightbox").classList.contains("show")) history.back(); } });
+snow($("#intro"));
+</script>
+</body>
+</html>
